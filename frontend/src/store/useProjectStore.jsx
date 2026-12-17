@@ -7,7 +7,7 @@ import { useTeamStore } from "./useTeamStore";
 import { toast } from "sonner";
 
 
-export const useProjectStore = create(persist((set, get) => ({
+export const useProjectStore = create((set, get) => ({
     projects:  [], //useAuthStore.getState().authUser?.lastActiveWorkspace.projects ||
     selectedProject: localStorage.getItem("lastActiveProject"),
     milestones: [],
@@ -238,8 +238,4 @@ export const useProjectStore = create(persist((set, get) => ({
     },
 
 
-}),
-{
-    name: "project-storage"
-}
-))
+}))

@@ -3,16 +3,14 @@ import WorkspaceHeader from "@/layouts/feature/WorkspaceHeader";
 import { useWorkspaceStore } from "@/store/useWorkspaceStore";
 import WorkspaceBox from "@/widget/feature/WorkspaceBox"
 import SpinAnimate from "@/widget/SpinAnimate";
-import { Loader2, Plus, Users } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Plus, Users } from "lucide-react";
+import { useEffect } from "react";
 import { NavLink } from "react-router-dom";
 import "../assets/styles/home_page.css"
 
 
 export default function WorkspacePage(){
-    const {isGettingWorkspaces, getWorkspaces, currentBadge, myWorkspaces, isCreatingWorkspace} = useWorkspaceStore()
-    console.log(myWorkspaces);
-    
+    const {isGettingWorkspaces, getWorkspaces, currentBadge, myWorkspaces, isCreatingWorkspace} = useWorkspaceStore()    
 
     useEffect(() => {
         getWorkspaces()

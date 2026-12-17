@@ -5,7 +5,7 @@ import { useAuthStore } from "./useAuthStore";
 import { errorToaster, successToaster } from "@/widget/toaster";
 import { useNavigate } from "react-router-dom";
 
-export const useWorkspaceStore = create(persist((set, get) => ({
+export const useWorkspaceStore = create((set, get) => ({
     myWorkspaces: [],
     selectedWorkspace: localStorage.getItem("selectedWorkspace"),
     currentBadge: "Grid",
@@ -58,8 +58,5 @@ export const useWorkspaceStore = create(persist((set, get) => ({
             set({isCreatingWorkspace: false})
         } 
     },
-    }),
-    {
-        name: "workspace-storage"
-    },
-))
+    })
+)

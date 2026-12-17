@@ -11,7 +11,6 @@ export default function ProjectHeader(){
     const archivedProjects = projects?.length > 0 && projects.filter(project => project.status == "archive")
     
     
-
     return <div className={`flex lg:p-4 p-2 sticky ${navbarStyle} top-10 z-10 flex-col gap-3`}>
         <div className=" flex justify-between">
             {/* subtitle  */}
