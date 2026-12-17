@@ -47,10 +47,11 @@ export const useWorkspaceStore = create((set, get) => ({
                 successToaster("Workspace created Succesfully!", "", "X")
                 set({myWorkspaces: [...get().myWorkspaces, res.data]})
                 set({selectedWorkspace: res.data})
+                return true
             } else {
                 errorToaster(res.data.message, "", "X")
-            }
-            
+                return false
+            }  
         } catch (e) {
             console.log("Error in creating Workspaces", e)
             errorToaster(e)
