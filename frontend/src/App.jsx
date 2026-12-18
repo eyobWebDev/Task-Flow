@@ -15,9 +15,10 @@ import "./App.css"
 import WorkspacePage from './pages/WorkspacePage'
 import { useWorkspaceStore } from './store/useWorkspaceStore'
 import CreateWorkspaceForm from './features/workspace/CreateWorkspacePage'
-import ProjectDashBoardPage from './pages/ProjectDashBoardPage'
 import CreateProjectPage from './features/project/CreateProjectDialog'
 import { useProjectStore } from './store/useProjectStore'
+import WorkspaceLayout from './layouts/workspace/WorkspaceLayout'
+import ProjectPage from './pages/ProjectPage'
 
 
 
@@ -61,7 +62,9 @@ function App() {
       <Route path='/auth/logout' element={authUser ? <Logout />: <Navigate to={`/`} />} />
       <Route path='/workspace/new' element={authUser ? <CreateWorkspaceForm /> : <Navigate to={`/`} />} />
       <Route path='/workspace/:id/projects/new' element={authUser ? <CreateProjectPage /> : <Navigate to={`/`} />} />
-      <Route path='/workspace/:id/projects/*' element={authUser ? <ProjectDashBoardPage /> : <Navigate to={`/`} />} />
+      <Route path='/workspace/:id' element={authUser ? <WorkspaceLayout /> : <Navigate to={`/`} />} >
+        <Route path='projects/*' element={authUser ? <ProjectPage /> : <Navigate to={`/`} />} />
+      </Route>
       <Route path='/workspace'element={authUser ? <WorkspacePage /> : <Navigate to={`/`} />} />
     </Routes>
 
