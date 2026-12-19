@@ -20,7 +20,6 @@ export default function ProjectPage() {
     const workspaceId = useWorkspaceStore(
         state => state.selectedWorkspace?._id
     ) || id
-    console.log("projects", projects);
 
 
     useEffect(() => {

@@ -12,9 +12,7 @@ export default function WorkspaceHeader() {
     const {projects, getWorkspaceProjects, setSelectedProject} = useProjectStore()
     const { selectedWorkspace, } = useWorkspaceStore()
     const { selectedProject } = useProjectStore()
-    const { workspaceId, projectId } = useParams()
-    console.log("projectid", projectId);
-    
+    const { workspaceId, projectId } = useParams()    
 
     const workspaceUrl = `/workspace/${workspaceId || selectedWorkspace?._id}/projects`
 

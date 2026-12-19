@@ -7,7 +7,7 @@ import { errorToaster, successToaster, warningToaster } from "@/widget/toaster";
 
 export const useProjectStore = create((set, get) => ({
     projects:  [], //useAuthStore.getState().authUser?.lastActiveWorkspace.projects ||
-    selectedProject: localStorage.getItem("lastActiveProject"),
+    selectedProject:  JSON.parse(localStorage.getItem("selectedProject")) || null,
     milestones: [],
     invitations: [],
     favouriteProjects: [],
@@ -23,7 +23,7 @@ export const useProjectStore = create((set, get) => ({
 
     setSelectedProject: (project) => {
         set({selectedProject: project})
-        localStorage.setItem("selectedProject", project)
+        localStorage.setItem("selectedProject", JSON.stringify(project))
     },
 
     createProject: async (data) => {
@@ -34,7 +34,7 @@ export const useProjectStore = create((set, get) => ({
             successToaster("Project created Succesfully!", "", "X")
             set({projects: [...get().projects, res.data]})
             set({selectedProject: res.data})
-            localStorage.setItem("selectedProject", res.data)
+            localStorage.setItem("selectedProject", JSON.stringify(res.data))
         } catch (e) {
             console.log("Error in creating project", e)
             errorToaster(e)
