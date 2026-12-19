@@ -13,7 +13,7 @@ import CustomBadge from "@/widget/feature/CustomBadge";
 import { ActivitySquareIcon, Archive, ArchiveX, ArchiveXIcon, ArrowDownWideNarrowIcon, ArrowLeft, CheckCircle2, ChevronDown, ChevronUp, Clock, Edit, Flag, Folder, FolderCheck, Heart, Home, icons, Inbox, LampDeskIcon, Menu, PaintBucket, PenSquareIcon, Pin, Plus, Projector, Search, Settings, User, UserCheck, UsersIcon } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import CreateProjectDialog from "../project/CreateProjectDialog";
+import CreateProjectDialog from "../project/components/create-project/CreateProjectDialog";
 import { useOpenComponentStore } from "@/store/useOpenComponentStore";
 import InviteMemberDialog from "../team/InviteMemberDialog";
 import { useProjectStore } from "@/store/useProjectStore";

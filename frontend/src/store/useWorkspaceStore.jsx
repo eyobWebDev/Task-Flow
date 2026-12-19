@@ -1,63 +1,91 @@
+
 import { Axios } from "@/api/axiosInstance";
 import { create } from "zustand";
-import { persist } from "zustand/middleware"
-import { useAuthStore } from "./useAuthStore";
 import { errorToaster, successToaster } from "@/widget/toaster";
-import { useNavigate } from "react-router-dom";
+
+const getStoredWorkspace = () => {
+    try {
+        const stored = localStorage.getItem("selectedWorkspace");
+        return stored ? JSON.parse(stored) : null;
+    } catch {
+        return null;
+    }
+};
 
 export const useWorkspaceStore = create((set, get) => ({
     myWorkspaces: [],
-    selectedWorkspace: localStorage.getItem("selectedWorkspace"),
+    selectedWorkspace: getStoredWorkspace(),
     currentBadge: "Grid",
     isCreatingWorkspace: false,
     isGettingWorkspaces: false,
 
-
     setSelectedWorkspace: (workspace) => {
-        set({selectedWorkspace: workspace})
+        localStorage.setItem(
+            "selectedWorkspace",
+            JSON.stringify(workspace)
+        );
+
+        set({ selectedWorkspace: workspace });
     },
-    
+
     getWorkspaces: async () => {
-        //to get all workspace the user belongs
-        const authUser = useAuthStore.getState().authUser
-        set({isGettingWorkspace: true})
+        set({ isGettingWorkspaces: true });
 
         try {
-            const res = await Axios.get("/api/workspace/my-workspace")
-            
-            set({myWorkspaces: res.data.workspace})
-            
+            const res = await Axios.get("/api/workspace/my-workspace");
+            const workspaces = res.data.workspace || [];
+
+            set({ myWorkspaces: workspaces });
+
+            const current = get().selectedWorkspace;
+
+            const updatedSelection = workspaces.find(
+                workspace => workspace._id === current?._id
+            ) || workspaces[0] || null;
+
+            get().setSelectedWorkspace(updatedSelection);
+
         } catch (e) {
-            console.log("Error in getting Workspaces", e)
+            console.log("Error in getting Workspaces", e);
         } finally {
-            set({isGettingWorkspace: false})
-        } 
+            set({ isGettingWorkspaces: false });
+        }
     },
 
     setCurrentBadge: (data) => {
-        set({currentBadge: data})
+        set({ currentBadge: data });
     },
 
     createWorkspace: async (data) => {
-        //send request to the backend to create 
-        set({isCreatingWorkspace: true})
+        set({ isCreatingWorkspace: true });
+
         try {
-            const res = await Axios.post("/api/workspace/create", data)
-            if(res.status == 201){
-                successToaster("Workspace created Succesfully!", "", "X")
-                set({myWorkspaces: [...get().myWorkspaces, res.data]})
-                set({selectedWorkspace: res.data})
-                return true
-            } else {
-                errorToaster(res.data.message, "", "X")
-                return false
-            }  
+            const res = await Axios.post("/api/workspace/create", data);
+
+            if (res.status === 201) {
+                successToaster("Workspace created Successfully!", "", "X");
+
+                const workspace = res.data;
+
+                set({
+                    myWorkspaces: [...get().myWorkspaces, workspace],
+                });
+
+                get().setSelectedWorkspace(workspace);
+
+                return true;
+            }
+
+            errorToaster(res.data.message, "", "X");
+            return false;
+
         } catch (e) {
-            console.log("Error in creating Workspaces", e)
-            errorToaster(e)
+            console.log("Error in creating Workspace", e);
+            errorToaster(e);
+            return false;
+
         } finally {
-            set({isCreatingWorkspace: false})
-        } 
+            set({ isCreatingWorkspace: false });
+        }
     },
-    })
-)
+}));
