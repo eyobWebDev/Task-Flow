@@ -1,42 +1,54 @@
-import { Button } from "@/components/ui/button";
-import WorkspaceHeader from "@/layouts/feature/WorkspaceHeader";
+import { useEffect, useMemo, useState } from "react";
 import { useWorkspaceStore } from "@/store/useWorkspaceStore";
-import WorkspaceBox from "@/widget/feature/WorkspaceBox"
-import SpinAnimate from "@/widget/SpinAnimate";
-import { Plus, Users } from "lucide-react";
-import { useEffect } from "react";
-import { NavLink } from "react-router-dom";
-import "../assets/styles/home_page.css"
+import WorkspaceHeader from "@/features/workspace/components/WorkspaceHeader";
+import WorkspaceToolbar from "@/features/workspace/components/WorkspaceToolbar";
+import WorkspaceList from "@/features/workspace/components/WorkspaceList";
 
+export default function WorkspacePage() {
+  const {
+    getWorkspaces,
+    myWorkspaces,
+    isGettingWorkspaces,
+    currentBadge,
+    setCurrentBadge,
+  } = useWorkspaceStore();
 
-export default function WorkspacePage(){
-    const {isGettingWorkspaces, getWorkspaces, currentBadge, myWorkspaces, isCreatingWorkspace} = useWorkspaceStore()    
+  const [search, setSearch] = useState("");
 
-    useEffect(() => {
-        getWorkspaces()
-    }, [])
+  useEffect(() => {
+    getWorkspaces();
+  }, [getWorkspaces]);
 
+  const filteredWorkspaces = useMemo(() => {
+    const query = search.trim().toLowerCase();
 
-    const style = currentBadge == "Grid" ? "grid lg:p-10 p-4 grid-cols-1 lg:grid-cols-3 md:grid-cols-2" : "flex lg:p-10 p-4 flex-col"
-    
-    return <div className="w-[100%] relative home-page h-[100vh]">
-        <WorkspaceHeader />
-        { isGettingWorkspaces || isCreatingWorkspace ? <SpinAnimate text={`Getting Workspaces...`} />
-         :
-            <div className={`${style} gap-5`}>
-                
-                {myWorkspaces.length > 0 ?
-                    myWorkspaces.map(workspace => {
-                        return <WorkspaceBox workspace={workspace} />
-                    }) :
-                    <div className="mt-10 w-full flex justify-center items-center">
-                        <div className="flex flex-col gap-3">
-                            <div className="flex gap-5"><Users /><h1>You aren't member of any Workflow</h1></div>
-                            <NavLink to={`/workspace/new`} className={`w-full`}><Button className={`flex gap-3`}><Plus /><div>Create Your First Workspace</div></Button></NavLink>
-                        </div>
-                    </div>
-                }
-            </div>
-        }
-    </div>
+    if (!query) return myWorkspaces;
+
+    return myWorkspaces.filter((workspace) =>
+      workspace.name?.toLowerCase().includes(query)
+    );
+  }, [myWorkspaces, search]);
+
+  return (
+    <main className="min-h-screen bg-[#151922] text-slate-100">
+      <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-8 px-5 py-8 sm:px-8 lg:px-12">
+        <WorkspaceHeader
+          search={search}
+          onSearchChange={setSearch}
+        />
+
+        <WorkspaceToolbar
+          view={currentBadge}
+          onViewChange={setCurrentBadge}
+        />
+
+        <WorkspaceList
+          workspaces={filteredWorkspaces}
+          view={currentBadge}
+          isLoading={isGettingWorkspaces}
+          hasSearch={Boolean(search.trim())}
+        />
+      </div>
+    </main>
+  );
 }

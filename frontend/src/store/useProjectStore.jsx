@@ -3,13 +3,11 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { useAuthStore } from "./useAuthStore";
 import { errorToaster, successToaster, warningToaster } from "@/widget/toaster";
-import { useTeamStore } from "./useTeamStore";
-import { toast } from "sonner";
 
 
 export const useProjectStore = create((set, get) => ({
     projects:  [], //useAuthStore.getState().authUser?.lastActiveWorkspace.projects ||
-    selectedProject: localStorage.getItem("lastActiveProject"),
+    selectedProject:  JSON.parse(localStorage.getItem("selectedProject")) || null,
     milestones: [],
     invitations: [],
     favouriteProjects: [],
@@ -25,7 +23,7 @@ export const useProjectStore = create((set, get) => ({
 
     setSelectedProject: (project) => {
         set({selectedProject: project})
-        localStorage.setItem("selectedProject", project)
+        localStorage.setItem("selectedProject", JSON.stringify(project))
     },
 
     createProject: async (data) => {
@@ -36,7 +34,7 @@ export const useProjectStore = create((set, get) => ({
             successToaster("Project created Succesfully!", "", "X")
             set({projects: [...get().projects, res.data]})
             set({selectedProject: res.data})
-            localStorage.setItem("selectedProject", res.data)
+            localStorage.setItem("selectedProject", JSON.stringify(res.data))
         } catch (e) {
             console.log("Error in creating project", e)
             errorToaster(e)
@@ -50,10 +48,16 @@ export const useProjectStore = create((set, get) => ({
         set({isEditingProject: true})
         try {
             const res = await Axios.post("/api/project/edit", data)
-            successToaster("Project edited Succesfully!", "", "X")
-            set({projects: get().projects.filter(project => project._id != res.data._id)})
-            set({projects: [...get().projects, res.data]})
-            set({selectedProject: res.data})
+            const updatedProject = res.data
+            set(state => ({
+                projects: state.projects.map(project =>
+                    project._id === updatedProject._id
+                        ? updatedProject
+                        : project
+                ),
+                selectedProject: updatedProject
+            }))
+            successToaster("Project edited successfully!", "", "X")
         } catch (e) {
             console.log("Error in editing project", e)
             errorToaster(e)
@@ -79,6 +83,8 @@ export const useProjectStore = create((set, get) => ({
     getWorkspaceProjects: async (workspaceId) => {
         //to get all projects the workspace belongs to
         set({isGettingProject: true})
+        console.log("workspacce id", workspaceId);
+        
         try {
             const res = await Axios.post(`/api/project/my-projects`, {workspaceId})
             

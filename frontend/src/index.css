@@ -6,6 +6,15 @@
 
 @custom-variant dark (&:is(.dark *)); 
 
+.hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
 html[data-theme="light"] {
   @apply bg-gray-200;
 }
