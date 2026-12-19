@@ -7,7 +7,7 @@ import { errorToaster, successToaster, warningToaster } from "@/widget/toaster";
 
 export const useProjectStore = create((set, get) => ({
     projects:  [], //useAuthStore.getState().authUser?.lastActiveWorkspace.projects ||
-    selectedProject:  JSON.parse(localStorage.getItem("selectedProject")) || null,
+    selectedProject: null,
     milestones: [],
     invitations: [],
     favouriteProjects: [],
