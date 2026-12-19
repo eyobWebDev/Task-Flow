@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/collapsible";
 
 import { useWorkspaceStore } from "@/store/useWorkspaceStore";
-import CreateProjectDialog from "@/features/project/CreateProjectDialog";
+import CreateProjectDialog from "@/features/project/components/create-project/CreateProjectDialog";
 
 export default function SidebarWorkspaceSwitcher() {
     const [open, setOpen] = useState(false);

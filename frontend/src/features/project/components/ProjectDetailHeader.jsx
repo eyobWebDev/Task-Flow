@@ -31,7 +31,7 @@ const statusConfig = {
         icon: CircleDot,
         style: "bg-emerald-400/10 text-emerald-300 border-emerald-400/15"
     },
-    "on-Hold": {
+    "on-hold": {
         label: "On hold",
         icon: Clock3,
         style: "bg-amber-400/10 text-amber-300 border-amber-400/15"

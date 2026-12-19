@@ -7,7 +7,6 @@ import { useWorkspaceStore } from "@/store/useWorkspaceStore"
 
 import ProjectsPage from "@/features/project/pages/ProjectsPage"
 import ProjectDetailPage from "@/features/project/pages/ProjectDetailPage"
-import ProjectDetailHeader from "@/features/project/ProjectDetailHeader"
 
 import MembersListView from "@/features/workspace/MembersListView"
 import RecentActivitiesListView from "@/features/workspace/RecentActivitiesListView"

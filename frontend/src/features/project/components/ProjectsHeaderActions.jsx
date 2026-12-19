@@ -1,7 +1,7 @@
 
 import { ArrowDownUp, SlidersHorizontal, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import CreateProjectDialog from "@/features/project/CreateProjectDialog"
+import CreateProjectDialog from "@/features/project/components/create-project/CreateProjectDialog"
 
 const selectStyle = `
     h-10 rounded-lg border border-white/[0.08]

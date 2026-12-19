@@ -48,10 +48,16 @@ export const useProjectStore = create((set, get) => ({
         set({isEditingProject: true})
         try {
             const res = await Axios.post("/api/project/edit", data)
-            successToaster("Project edited Succesfully!", "", "X")
-            set({projects: get().projects.filter(project => project._id != res.data._id)})
-            set({projects: [...get().projects, res.data]})
-            set({selectedProject: res.data})
+            const updatedProject = res.data
+            set(state => ({
+                projects: state.projects.map(project =>
+                    project._id === updatedProject._id
+                        ? updatedProject
+                        : project
+                ),
+                selectedProject: updatedProject
+            }))
+            successToaster("Project edited successfully!", "", "X")
         } catch (e) {
             console.log("Error in editing project", e)
             errorToaster(e)

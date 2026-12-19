@@ -17,7 +17,7 @@ const statusStyles = {
         dot: "bg-emerald-400",
         badge: "bg-emerald-400/10 text-emerald-300"
     },
-    "on-Hold": {
+    "on-hold": {
         label: "On hold",
         dot: "bg-rose-400",
         badge: "bg-rose-400/10 text-rose-300"

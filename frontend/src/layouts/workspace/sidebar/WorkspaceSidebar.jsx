@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import CreateProjectDialog from "@/features/project/CreateProjectDialog";
+import CreateProjectDialog from "@/features/project/components/create-project/CreateProjectDialog";
 
 import SidebarWorkspaceSwitcher from "./SidebarWorkspaceSwitcher";
 import SidebarNavigationGroup from "./SidebarNavigationGroup";

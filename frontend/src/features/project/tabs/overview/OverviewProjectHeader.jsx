@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { useProjectStore } from "@/store/useProjectStore"
 import { ArchiveRestore, Loader2, Pencil } from "lucide-react"
-import EditProjectDrawer from "../../EditProjectDrawer"
+import EditProjectDrawer from "../../components/edit-project/EditProjectDrawer"
 import { formatRelativeDate } from "../../../../utils/overviewUtils"
 
 const projectStatuses = {

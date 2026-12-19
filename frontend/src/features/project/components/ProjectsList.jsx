@@ -2,7 +2,7 @@
 import { FolderKanban, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import SpinAnimate from "@/widget/SpinAnimate"
-import CreateProjectDialog from "@/features/project/CreateProjectDialog"
+import CreateProjectDialog from "@/features/project/components/create-project/CreateProjectDialog"
 import ProjectCard from "./ProjectCard"
 
 export default function ProjectsList({ projects = [], isLoading }) {
