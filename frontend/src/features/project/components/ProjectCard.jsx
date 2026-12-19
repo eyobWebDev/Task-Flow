@@ -9,6 +9,7 @@ import {
     Flag
 } from "lucide-react"
 import { useWorkspaceStore } from "@/store/useWorkspaceStore"
+import { useProjectStore } from "@/store/useProjectStore"
 
 const statusStyles = {
     active: {
@@ -80,6 +81,7 @@ function getInitials(member) {
 
 export default function ProjectCard({ project }) {
     const { selectedWorkspace } = useWorkspaceStore()
+    const {setSelectedProject} = useProjectStore()
 
     const status = statusStyles[project.status] || statusStyles.active
     const progress = getProgress(project)
@@ -211,6 +213,7 @@ export default function ProjectCard({ project }) {
 
                 <Link
                     to={projectUrl}
+                    onClick={() => setSelectedProject(project)}
                     className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#3B4853] px-3.5 py-2 text-xs font-semibold text-[#E5EAE8] transition hover:bg-emerald-600 hover:text-white"
                 >
                     Open project

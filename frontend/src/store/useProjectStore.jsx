@@ -3,8 +3,6 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { useAuthStore } from "./useAuthStore";
 import { errorToaster, successToaster, warningToaster } from "@/widget/toaster";
-import { useTeamStore } from "./useTeamStore";
-import { toast } from "sonner";
 
 
 export const useProjectStore = create((set, get) => ({
@@ -79,6 +77,8 @@ export const useProjectStore = create((set, get) => ({
     getWorkspaceProjects: async (workspaceId) => {
         //to get all projects the workspace belongs to
         set({isGettingProject: true})
+        console.log("workspacce id", workspaceId);
+        
         try {
             const res = await Axios.post(`/api/project/my-projects`, {workspaceId})
             

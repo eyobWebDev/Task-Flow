@@ -62,7 +62,7 @@ function App() {
       <Route path='/auth/logout' element={authUser ? <Logout />: <Navigate to={`/`} />} />
       <Route path='/workspace/new' element={authUser ? <CreateWorkspaceForm /> : <Navigate to={`/`} />} />
       <Route path='/workspace/:id/projects/new' element={authUser ? <CreateProjectPage /> : <Navigate to={`/`} />} />
-      <Route path='/workspace/:id' element={authUser ? <WorkspaceLayout /> : <Navigate to={`/`} />} >
+      <Route path='/workspace/:workspaceId' element={authUser ? <WorkspaceLayout /> : <Navigate to={`/`} />} >
         <Route path='projects/*' element={authUser ? <ProjectPage /> : <Navigate to={`/`} />} />
       </Route>
       <Route path='/workspace'element={authUser ? <WorkspacePage /> : <Navigate to={`/`} />} />

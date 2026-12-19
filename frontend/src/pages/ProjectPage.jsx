@@ -1,12 +1,12 @@
 
-import { Routes, Route } from "react-router-dom"
+import { Routes, Route, useParams } from "react-router-dom"
 import { useEffect } from "react"
 
 import { useProjectStore } from "@/store/useProjectStore"
 import { useWorkspaceStore } from "@/store/useWorkspaceStore"
 
 import ProjectsPage from "@/features/project/pages/ProjectsPage"
-import ProjectDetailPage from "@/features/project/ProjectDetailPage"
+import ProjectDetailPage from "@/features/project/pages/ProjectDetailPage"
 import ProjectDetailHeader from "@/features/project/ProjectDetailHeader"
 
 import MembersListView from "@/features/workspace/MembersListView"
@@ -15,16 +15,19 @@ import MyProfile from "@/features/auth/MyProfile"
 import InvitationsListView from "@/features/team/InvitationsListView"
 
 export default function ProjectPage() {
-    const getProjects = useProjectStore(state => state.getProjects)
+    const {projects, getWorkspaceProjects} = useProjectStore()
+    const {workspaceId: id} = useParams()
     const workspaceId = useWorkspaceStore(
         state => state.selectedWorkspace?._id
-    )
+    ) || id
+    console.log("projects", projects);
+
 
     useEffect(() => {
         if (workspaceId) {
-            getProjects()
+            getWorkspaceProjects(workspaceId)
         }
-    }, [workspaceId, getProjects])
+    }, [workspaceId])
 
     return (
         <Routes>
@@ -34,7 +37,7 @@ export default function ProjectPage() {
                 path=":projectId"
                 element={
                     <>
-                        <ProjectDetailHeader />
+                        
                         <ProjectDetailPage />
                     </>
                 }
@@ -43,7 +46,7 @@ export default function ProjectPage() {
             <Route path="members" element={<MembersListView />} />
             <Route path="activities" element={<RecentActivitiesListView />} />
             <Route path="my-profile" element={<MyProfile />} />
-            <Route path="invitations" element={<InvitationsListView />} />
+            <Route path=":projectId/invitations" element={<InvitationsListView />} />
         </Routes>
     )
 }

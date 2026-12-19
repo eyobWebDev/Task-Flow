@@ -22,7 +22,7 @@ import { navbarStyle } from "@/assets/styles/fetaure_style";
 
 
 export default function OverviewTab(){
-    const {selectedProject, archiveProject}= useProjectStore()
+    const {selectedProject, archiveProject, getWorkspaceProjects}= useProjectStore()
     const {selectedWorkspace} = useWorkspaceStore()
     
     const completedMilestone = selectedProject?.milestones.length > 0 && selectedProject.milestones.filter(ms => ms.isComplete == true)

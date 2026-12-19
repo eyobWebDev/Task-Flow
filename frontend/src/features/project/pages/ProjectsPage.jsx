@@ -3,10 +3,10 @@ import { useMemo, useState } from "react"
 import { useProjectStore } from "@/store/useProjectStore"
 import ProjectsHeader from "../components/ProjectsHeader"
 import ProjectsList from "../components/ProjectsList"
+import { useParams } from "react-router-dom"
 
 export default function ProjectsPage() {
-    const { projects = [], isGettingProject } = useProjectStore()
-
+    const { projects , isGettingProject } = useProjectStore()
     const [sortBy, setSortBy] = useState("newest")
     const [statusFilter, setStatusFilter] = useState("all")
 
