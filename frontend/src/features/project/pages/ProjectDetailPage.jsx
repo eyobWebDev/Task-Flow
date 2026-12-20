@@ -6,7 +6,7 @@ import ProjectDetailHeader from "../components/ProjectDetailHeader"
 
 import OverviewTab from "../tabs/OverviewTab"
 import TasksTab from "../tabs/TasksTab"
-import MilestonesTab from "../tabs/MilestonesTab"
+import MilestoneTab from "../tabs/MilestoneTab"
 import MembersTab from "../tabs/MembersTab"
 import SettingsTab from "../tabs/SettingsTab"
 
@@ -53,7 +53,7 @@ export default function ProjectDetailPage() {
                     value="milestones"
                     className="mt-0 animate-in fade-in-0 duration-300"
                 >
-                    <MilestonesTab />
+                    <MilestoneTab />
                 </TabsContent>
 
                 <TabsContent
