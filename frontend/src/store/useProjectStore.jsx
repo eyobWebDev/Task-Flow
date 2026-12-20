@@ -4,10 +4,17 @@ import { persist } from "zustand/middleware";
 import { useAuthStore } from "./useAuthStore";
 import { errorToaster, successToaster, warningToaster } from "@/widget/toaster";
 
+const getStoredProject = () => {
+  try {
+    return JSON.parse(localStorage.getItem("selectedProject")) || null;
+  } catch {
+    return null;
+  }
+};
 
 export const useProjectStore = create((set, get) => ({
     projects:  [], //useAuthStore.getState().authUser?.lastActiveWorkspace.projects ||
-    selectedProject: null,
+    selectedProject: getStoredProject(),
     milestones: [],
     invitations: [],
     favouriteProjects: [],
