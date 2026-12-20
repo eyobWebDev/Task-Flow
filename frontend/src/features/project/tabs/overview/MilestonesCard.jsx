@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button"
-import CreateMilestoneDialog from "@/widget/feature/CreateMilestoneDialog"
+import CreateMilestoneDialog from "../components/create-milestone/CreateMilestoneDialog"
 import { CheckCircle2, Flag, Plus } from "lucide-react"
 import { formatOverviewDate } from "../../../../utils/overviewUtils"
 import OverviewEmptyState from "./OverviewEmptyState"

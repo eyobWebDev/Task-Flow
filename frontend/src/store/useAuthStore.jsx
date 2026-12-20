@@ -84,12 +84,15 @@ export const useAuthStore = create((set, get) => ({
         
             if (res.status != 200){
                 errorToaster("Invalid data.")
+                return false
             }
             set({authUser: res.data})
             successToaster("profile picture updated succesfully.")
+            return true
         }catch (e){
             console.log("Error updating profile picture.", e)
             errorToaster(e.response ?.data.message || "something went wrong.")
+            return false
         }
     },
 
@@ -99,12 +102,15 @@ export const useAuthStore = create((set, get) => ({
         
             if (res.status != 200){
                 errorToaster("Invalid data.")
+                return false
             }
             set({authUser: res.data})
             successToaster("profile updated succesfully.")
+            return true
         }catch (e){
             console.log("Error updating profile.", e)
             errorToaster(e.response?.data.message || "something went wrong.")
+            return false
         }
     },
 
