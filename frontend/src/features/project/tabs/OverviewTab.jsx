@@ -10,7 +10,7 @@ import PinnedFilesCard from "./overview/PinnedFilesCard"
 
 export default function OverviewTab() {
     const { selectedProject } = useProjectStore()
-    const project = selectedProject || JSON.parse(localStorage.getItem("selectedProject"))
+    const project = selectedProject || null
 
     if (!project || typeof project !== "object") {
         return (

@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import CreateTaskForm from "@/features/task/CreateTaskForm";
 import { useState } from "react";
 import { errorToaster } from "../toaster";
 import { useProjectStore } from "@/store/useProjectStore";
