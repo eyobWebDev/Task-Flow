@@ -10,7 +10,7 @@ import ProjectDetailPage from "@/features/project/pages/ProjectDetailPage"
 
 import MembersListView from "@/features/workspace/MembersListView"
 import RecentActivitiesListView from "@/features/workspace/RecentActivitiesListView"
-import MyProfile from "@/features/auth/MyProfile"
+import MyProfile from "@/features/profile/MyProfile"
 import InvitationsListView from "@/features/team/InvitationsListView"
 
 export default function ProjectPage() {
