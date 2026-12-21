@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useOpenComponentStore } from "@/store/useOpenComponentStore";
 import SidebarNavigationGroup from "./SidebarNavigationGroup";
-import InviteMemberDialog from "@/features/team/InviteMemberDialog";
+import InviteMemberDialog from "@/features/team/components/invitation-dialog/InviteMemberDialog";
 import { useWorkspaceStore } from "@/store/useWorkspaceStore";
 
 export default function SidebarFooter({ onNavigate }) {

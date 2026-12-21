@@ -17,7 +17,7 @@ import { TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 
 import CreateTaskDialog from "@/features/task/CreateTaskDialog"
-import InviteMemberDialog from "@/features/team/InviteMemberDialog"
+import InviteMemberDialog from "@/features/team/components/invitation-dialog/InviteMemberDialog"
 
 import CustomDot from "@/widget/CustomDot"
 

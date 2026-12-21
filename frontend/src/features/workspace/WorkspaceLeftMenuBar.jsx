@@ -15,7 +15,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CreateProjectDialog from "../project/components/create-project/CreateProjectDialog";
 import { useOpenComponentStore } from "@/store/useOpenComponentStore";
-import InviteMemberDialog from "../team/InviteMemberDialog";
+import InviteMemberDialog from "../team/components/invitation-dialog/InviteMemberDialog";
 import { useProjectStore } from "@/store/useProjectStore";
 
 export default function WorkspaceLeftMenuBar({state}){

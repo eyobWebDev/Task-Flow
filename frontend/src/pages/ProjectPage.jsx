@@ -11,7 +11,7 @@ import ProjectDetailPage from "@/features/project/pages/ProjectDetailPage"
 import MembersListView from "@/features/workspace/MembersListView"
 import RecentActivitiesListView from "@/features/workspace/RecentActivitiesListView"
 import MyProfile from "@/features/profile/MyProfile"
-import InvitationsListView from "@/features/team/InvitationsListView"
+import InvitationsPage from "@/features/team/InvitationsPage"
 
 export default function ProjectPage() {
     const {projects, getWorkspaceProjects} = useProjectStore()
@@ -44,7 +44,7 @@ export default function ProjectPage() {
             <Route path="members" element={<MembersListView />} />
             <Route path="activities" element={<RecentActivitiesListView />} />
             <Route path="my-profile" element={<MyProfile />} />
-            <Route path=":projectId/invitations" element={<InvitationsListView />} />
+            <Route path=":projectId/invitations" element={<InvitationsPage />} />
         </Routes>
     )
 }

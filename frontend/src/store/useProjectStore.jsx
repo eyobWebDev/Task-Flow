@@ -29,8 +29,19 @@ export const useProjectStore = create((set, get) => ({
     isArchivingProject: false,
 
     setSelectedProject: (project) => {
+        /* TODO: Uncomment this code if you want to persist the selected project in localStorage
+        also fetch the project from the projects array by the selected project id and set it as the selected project in the store
+        setSelectedProject: (project) => {
+            localStorage.setItem(
+                "selectedProjectId",
+                project?._id || ""
+            )
+
+            set({ selectedProject: project })
+        }, */
         set({selectedProject: project})
-        localStorage.setItem("selectedProject", JSON.stringify(project))
+        console.log("projects", get().projects);
+        
     },
 
     createProject: async (data) => {
@@ -77,7 +88,7 @@ export const useProjectStore = create((set, get) => ({
         //to get all projects the workspace belongs to
         set({isGettingProject: true})
         try {
-            const res = await Axios.post(`/api/project/my-projects`, {workspaceId: useAuthStore.getState().authUser.lastActiveWorkspace._id})
+            const res = await Axios.post(`/api/project/my-projects`, {workspaceId: useAuthStore.getState()?.authUser.lastActiveWorkspace._id})
             
             set({projects: res.data})
         } catch (e) {
@@ -191,19 +202,21 @@ export const useProjectStore = create((set, get) => ({
         set({isInvitingMember: true})
         try {
             const res = await Axios.post(`/api/project/invite`, data)
-            console.log(res.data);
-            
             if (res.status == 200){
                 set({invitations: [...get().invitations, res.data.newInvite]})
                 successToaster("Invitation sent!", "", "X")
+                return true
             } else if (res.status == 404){
                 errorToaster("Can't send invite.", res.data.message, "X")
             }
             else {
                 errorToaster("Can't send invite.", res.data.message, "X")
             }
+            return false
         } catch (e) {
             console.log("Error in inviting a member", e)
+            errorToaster(e.response?.data?.message || "Unable to send invitation.", "", "X")
+            return false
         } finally {
             set({isInvitingMember: false})
         }
@@ -213,8 +226,10 @@ export const useProjectStore = create((set, get) => ({
         try {
             const res = await Axios.get(`/api/project/get-invitations`)
             set({invitations: res.data})
+            return true
         } catch (e) {
             console.log("Error in getting invitations", e)
+            return false
         } 
     },
     
@@ -224,14 +239,38 @@ export const useProjectStore = create((set, get) => ({
             const res = await Axios.post(`/api/project/accept-decline`, data)
             if (res.status == 200){
                 useProjectStore.getState().setSelectedProject(res.data)
+                const {authUser, setAuthUser} = useAuthStore.getState()
+                if (Array.isArray(authUser?.invitations)) {
+                    setAuthUser({
+                        ...authUser,
+                        invitations: authUser.invitations.map(invite =>
+                            invite.token === data.token ? {...invite, status: "accepted"} : invite
+                        )
+                    })
+                }
                 successToaster(`You succefully joined "${res.data.name}" project!`, "", "X")
-
+                return true
             } else {
                 errorToaster(res.data.message, "", "X")
             }
-
+            return false
         } catch (e) {
+            if (data.accepted === false && e.response?.status === 401 && e.response?.data?.message === "User declined the invitation.") {
+                const {authUser, setAuthUser} = useAuthStore.getState()
+                if (Array.isArray(authUser?.invitations)) {
+                    setAuthUser({
+                        ...authUser,
+                        invitations: authUser.invitations.map(invite =>
+                            invite.token === data.token ? {...invite, status: "declined"} : invite
+                        )
+                    })
+                }
+                successToaster("Invitation declined.", "", "X")
+                return true
+            }
             console.log("Error in accepting or declining invitation", e)
+            errorToaster(e.response?.data?.message || "Unable to respond to invitation.", "", "X")
+            return false
         } finally {
             set({isAcceptingInvitation: false})
         }
