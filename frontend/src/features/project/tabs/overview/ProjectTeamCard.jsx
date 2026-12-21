@@ -1,6 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import InviteMemberDialog from "@/features/team/InviteMemberDialog"
+import InviteMemberDialog from "@/features/team/components/invitation-dialog/InviteMemberDialog"
 import { Plus, Users } from "lucide-react"
 import OverviewEmptyState from "./OverviewEmptyState"
 

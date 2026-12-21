@@ -29,8 +29,10 @@ export const useAuthStore = create((set, get) => ({
             const res = await Axios.get("/api/auth/check-auth")
             set({authUser: res.data})
             get().connectSocket()
+            return true
         }catch (e){
             console.log("Error checking auth", e)
+            return false
         } finally {
             set({isCheckingAuth: false})
         }
@@ -161,7 +163,17 @@ export const useAuthStore = create((set, get) => ({
         })
         socket.on("new-invite", data => {
             set({authUser: data.invitee})
-            successToaster("New Member request!", `${data.newInvite.invitedBy.username} in vited you to join the "${newInvite.projectId.name}" project.`, "See more", `.workspace/${useWorkspaceStore.getState().selectedWorkspace._id}/projects/invitations`)
+            const workspaceId = data.newInvite.workspaceId || useWorkspaceStore.getState().selectedWorkspace?._id
+            const projectId = data.newInvite.projectId?._id
+            const invitationRoute = workspaceId && projectId
+                ? `/workspace/${workspaceId}/projects/${projectId}/invitations`
+                : undefined
+            successToaster(
+                "New member request!",
+                `${data.newInvite.invitedBy?.username || "A teammate"} invited you to join "${data.newInvite.projectId?.name || "a project"}".`,
+                invitationRoute ? "See invitations" : "Dismiss",
+                invitationRoute
+            )
         })
         socket.on("new-member-decline", data => {
             console.log("newproject", data.newproject);
